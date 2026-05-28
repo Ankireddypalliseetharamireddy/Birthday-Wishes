@@ -1,0 +1,1336 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Carter+One&family=Poppins:wght@500;600;700;800&display=swap');
+
+
+*{
+	box-sizing: border-box;
+}
+
+body, html{
+	margin:0;
+	padding:0;
+	height:100%;
+	font-family: "carter one",sans-serif;
+	font-weight: bold!important;
+}
+
+.first--slide{
+	position: relative;
+	width:100%;
+	height:100%;
+	background:#423d46;
+	color:#d8d0be;
+	text-transform: uppercase;
+	font-weight: 700;
+	overflow: hidden;
+}
+
+.first--slide::before{
+	content:"";
+	position: absolute;
+	width:0%;
+	height: 100%;
+	left:0;
+	right:0;
+	background:#fcbb5e;
+	z-index: 3;
+	animation:firstSlideRemove 500ms ease 6s 1 forwards;
+}
+
+@keyframes firstSlideRemove{
+	from{
+		width:0%;
+	}
+	to{
+		width:100%;
+	}
+}
+
+.slide--content{
+	overflow: hidden;
+	text-align: center;
+	padding:4em;
+	position: absolute;
+	width:auto;
+	height: auto;
+	left:50%;
+	top:45%;
+	transform:translate(-50%,-45%);
+	animation:firstSlideOver 500ms ease 2000ms 1  forwards;
+}
+
+.first--slide .slide--content h1{
+	position: relative;
+	animation: firstSlideTextOne 500ms ease 0s 1 forwards;
+	font-size: 6em;
+	margin:0;
+	line-height: 1.2em;
+	opacity: 0;
+	transform: scale(0) rotate(-45deg);
+}
+
+.first--slide .slide--content h2{
+	position: relative;
+	color:#fcbb5e;
+	font-size:4em;
+	line-height: 1em;
+	margin:0;
+	top:-1.6em;
+	opacity: 0;
+	animation:  firstSlideTextTwo 500ms ease 350ms 1 forwards;
+}
+
+.first--slide span{
+	display: inline-block;
+	position: absolute;
+	background: #bc835f;
+}
+
+.first--slide span.top{
+	left:0;
+	top:0;
+	width:0px;
+	height:2px;
+	animation:firstSlideBorderOne 300ms ease 650ms 1 forwards;
+}
+
+.first--slide span.right{
+	right:0;
+	top:0;
+	width:2px;
+	height: 0;
+	animation:firstSlideBorderTwo 300ms ease 950ms 1 forwards;
+}
+
+.first--slide span.bottom{
+	right:0;
+	bottom:0;
+	width:0px;
+	height: 2px;
+	animation:firstSlideBorderOne 300ms ease 1250ms 1 forwards;
+}
+
+.first--slide span.left{
+	left:0;
+	bottom:0;
+	height: 0;
+	width: 2px;
+	animation:firstSlideBorderTwo 300ms ease 1550ms 1 forwards;
+}
+
+.slide--content::after{
+	content:"";
+	position: absolute;
+	width:175px;
+	height: 175px;
+	border-radius: 50%;
+	background:#bc835f;
+	z-index: -1;
+	left:-75px;
+	top:-75px;
+	transform:scale(0);
+	animation: firstSlideOverlayOne 300ms ease 1850ms 1 forwards,
+	firstSlideOverlayTwo 500ms ease 2150ms 1 forwards;
+}
+
+@keyframes firstSlideTextOne{
+	from{
+		opacity: 0;
+		transform:scale(0) rotate(-45deg);
+	}
+	to{
+		opacity: 1;
+		transform:scale(1) rotate(0deg);
+	}
+}
+
+@keyframes firstSlideTextTwo{
+	from{
+		opacity: 0;
+		top: -1.6em;
+	}
+	to{
+		opacity: 1;
+		top: 0em;
+	}
+}
+
+@keyframes firstSlideBorderOne{
+	from{
+		width: 0px;
+	}
+	to{
+		width: 100%;
+	}
+}
+
+@keyframes firstSlideBorderTwo{
+	from{
+		height: 0;
+	}
+	to{
+		height: 100%;
+	}
+}
+
+@keyframes firstSlideOver{
+	from{
+		opacity: 1;
+		transform:translate(-50%,-45%) rotate(0deg); 
+	}
+	to{
+		opacity: 0;
+		transform:translate(-50%,-45%) rotate(-90deg); 
+	}
+}
+
+@keyframes firstSlideOverlayOne{
+	from{
+		transform: scale(0);
+	}
+	to{
+		transform: scale(1);
+	}
+}
+
+@keyframes firstSlideOverlayOne{
+	from{
+		transform: scale(1);
+	}
+	to{
+		transform: scale(8);
+	}
+}
+
+/*SECOND SLIDE ANIMATION*/
+
+.slide--content--one{
+	position: absolute;
+	text-align: center;
+	width:100%;
+	height: auto;
+	top:50%;
+	transform:translateY(-50%);
+	letter-spacing: 0.1em;
+	animation:secondSlideMoveUp 300ms ease 750ms 1 forwards,
+	secondSlideOver 1s ease 2.5s 1 forwards ;
+}
+
+@keyframes secondSlideOver{
+	from{
+		transform:translateY(-50%) rotate(0deg);
+		left:0;
+		opacity: 1;
+	}
+	to{
+		transform: translateY(-50%) rotate(90deg);
+		left:50%;
+		opacity: 0;
+	}
+}
+
+.slide--content--one h1 , 
+.slide--content--one h2{
+	position: relative;
+	line-height: 1em;
+	margin:0;
+} 
+
+.slide--content--one h1.first{
+	font-size: 6em;
+	opacity: 0;
+	transform:rotate(-180deg) scale(0);
+	animation:secondSlideTextOne 500ms ease 0s 1 forwards;
+}
+
+.slide--content--one h2.first{
+	font-size: 5em;
+	transform: scale(0);
+	opacity: 0;
+	animation:secondSlideTextTwo 300ms ease 490ms 1 forwards;
+}
+
+.slide--content--one h2.second{
+	font-size: 5em;
+	transform: scale(0);
+	opacity: 0;
+	animation:secondSlideTextThree 200ms ease 1000ms 1 forwards;
+}
+
+.slide--content--one h1.second{
+	top:3em;
+	color:#fcbb5e;
+	font-size: 6em;
+	opacity: 0;
+	animation: secondSlideTextFour 300ms ease 1200ms 1 forwards;
+}
+
+.circle--stuff{
+	position: absolute;
+	width:700px;
+	height: 700px;
+	border-radius: 50%;
+	top:50%;
+	left:50%;
+	transform:translate(-50%,-50%);
+}
+
+.circle--stuff svg{
+	position: absolute;
+	left:0;
+	right:0;
+	margin:auto;
+	opacity: 0;
+	top:8em;
+	animation:secondSlideSVG 500ms ease 1400ms 1 forwards;
+}
+
+
+@keyframes secondSlideSVG{
+	from{
+		opacity: 0;
+	}	
+	to{
+		opacity: 1;
+	}
+}
+
+@keyframes secondSlideTextOne{
+	from{
+		opacity: 0;
+		transform:rotate(-180deg) scale(0);
+	}
+	to{
+		opacity: 1;
+		transform:rotate(0deg) scale(1);
+	}
+}
+
+@keyframes secondSlideTextTwo{
+	0%{
+		transform: scale(0);
+		opacity: 0;
+	}
+	70%{
+		transform: scale(1.2);
+		opacity: 1;
+	}
+	100%{
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes secondSlideMoveUp{
+	from{
+		top:50%;
+		transform:translateY(-50%);
+	}
+	to{
+		top:40%;
+		transform:translateY(-40%);
+	}
+}
+
+@keyframes secondSlideTextThree{
+	from{
+		transform: scale(0);
+		opacity: 0;
+	}
+	to{
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes secondSlideTextFour{
+	from{
+		opacity: 0;
+		transform: scale(0);
+		top: 3em;
+	}
+	to{
+		opacity: 1;
+		transform: scale(1);
+		top: 0em;
+	}
+}
+
+
+/*second slide canvas container*/
+
+.message--canvas{
+	position: relative;
+	width:100%;
+	height:100%;
+	overflow:hidden;
+	background:linear-gradient(135deg, #423d46 0%, #ff1f64 50%, #fcbb5e 100%);
+}
+
+.message--canvas::before,
+.message--canvas::after{
+	content:"";
+	position:absolute;
+	inset:0;
+	z-index:0;
+}
+
+.message--canvas::before{
+	background:radial-gradient(circle at 15% 20%, rgba(255,255,255,.45) 0 0.35rem, transparent .4rem),
+	radial-gradient(circle at 80% 18%, rgba(255,255,255,.35) 0 0.28rem, transparent .32rem),
+	radial-gradient(circle at 70% 75%, rgba(255,255,255,.3) 0 0.45rem, transparent .5rem);
+	background-size:140px 140px, 190px 190px, 170px 170px;
+	animation:sparkleDrift 8s linear infinite;
+}
+
+.message--canvas::after{
+	background:linear-gradient(90deg, rgba(16,128,242,.92), rgba(255,31,100,.88), rgba(240,158,64,.92));
+	transform:translateX(-100%);
+	animation:messageColorSwipe 900ms ease 0s 1 forwards;
+}
+
+.message--sparkles{
+	position:absolute;
+	inset:10%;
+	border:3px dashed rgba(255,255,255,.45);
+	border-radius:42px;
+	z-index:1;
+	opacity:0;
+	animation:cardFramePop 600ms ease 650ms 1 forwards;
+}
+
+.message--remove{
+	position:absolute;
+	inset:auto 0 0;
+	height:0;
+	z-index:5;
+	background:#fff;
+	animation:messageCanvasRemove 650ms ease 8800ms 1 forwards;
+}
+
+.second--canvas{
+	position: relative;
+	width:100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.second--canvas::before , 
+.second--canvas::after{
+	content:"";
+	position: absolute;
+	width:0;
+	height: 100%;
+	left:0;
+	top:0;
+	z-index: -1;
+	animation:secondCanvasIntro 500ms ease 0s 1 forwards;
+}
+
+.second--canvas::before{
+	background: #e97e23;
+}
+
+.second--canvas::after{
+	background:#ff1f64;
+	animation-delay: 500ms;
+}
+
+.second--canvas .content{
+	position: relative;
+	width:100%;
+	text-align: center;
+	height: auto;
+	top:40%;
+	transform: translateY(-40%);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	font-size:5em;
+	color:#fff;
+}
+
+.second--canvas .content h2{
+	position: relative;
+	margin:0;
+}
+
+.second--canvas .content h2:nth-child(1){
+	transform:rotate(-90deg);
+	left:-2em;
+	top:-1em;
+	opacity: 0;
+	animation:secondCanvasTextOne 500ms ease 1s 1 forwards
+}
+
+.second--canvas .content h2:nth-child(2){
+	transform:translateX(5em);
+	opacity: 0;
+	animation:secondCanvasTextTwo 500ms ease 1.5s 1 forwards
+}
+
+.second--canvas .content h2:nth-child(3){
+	transform:rotate(90deg);
+	top:1em;
+	left:-2em;
+	opacity: 0;
+	animation:secondCanvasTextThree 500ms ease 2s 1 forwards
+}
+
+.canvas--remove{
+	position: absolute;
+	width:100%;
+	height: 0%;
+	left:0;
+	bottom:0;
+	background: #fff;
+	z-index: 2;
+	animation:canvasRemove 500ms ease 3s 1 forwards;
+}
+
+@keyframes canvasRemove{
+	from{
+		height: 0%;
+	}
+	to{
+		height: 100%;
+	}
+}
+
+@keyframes secondCanvasIntro{
+	from{
+		width:0;
+	}
+	to{
+		width:100%;
+	}
+}
+
+@keyframes secondCanvasTextOne{
+	from{
+		transform:rotate(-90deg);
+		left:-2em;
+		top:-1em;
+		opacity: 0;
+	}
+	to{
+		transform:rotate(0deg);
+		left:0;
+		top:0;
+		opacity:1
+	}
+}
+
+@keyframes secondCanvasTextThree{
+	from{
+		transform:rotate(90deg);
+		top:1em;
+		left:-2em;
+		opacity: 0;
+	}
+	to{
+		transform:rotate(0deg);
+		top:0em;
+		left:0em;
+		opacity: 1;
+	}
+}
+
+@keyframes secondCanvasTextTwo{
+	from{
+		transform:translateX(5em);
+		opacity: 0;
+	}
+	to{
+		transform:translateX(0);
+		opacity: 1
+	}
+}
+
+@keyframes mobileCelebrateOne{
+	from{
+		transform:translateX(-100%);
+		opacity:0;
+	}
+	to{
+		transform:translateX(0);
+		opacity:1;
+	}
+}
+
+@keyframes mobileCelebrateTwo{
+	from{
+		transform:translateX(100%);
+		opacity:0;
+	}
+	to{
+		transform:translateX(0);
+		opacity:1;
+	}
+}
+
+/*third canvas*/
+
+.third--canvas{
+	position: relative;
+	width:100%;
+	height: 100%;
+	overflow: hidden;
+	background:linear-gradient(135deg, #1080f2, #ff1f64, #f09e40);
+}
+
+.star--bg{
+	width:100%;
+	height:100%;
+	position: absolute;
+	left:0;
+	top:0;
+	background:url("../images/Star-Transparent-PNG.png") center / cover repeat;
+	opacity: 0;
+	animation:thirdCanvasBackground 500ms ease 3s 1 forwards;
+}
+
+.star--bg img{
+	position: absolute;
+	width:auto;
+	height:auto;
+	top:1em;
+	animation:thirdCanvasBanner 500ms ease 3.5s 1 forwards;
+	opacity: 0;
+}
+
+.star--bg img#b1{
+	transform:rotate(-15deg);
+	left:0;
+}
+
+.star--bg img#b2{
+	transform:rotate(15deg);
+	right:0;
+}
+
+@keyframes thirdCanvasBanner{
+	from{
+		opacity: 0;
+	}
+	to{
+		opacity: 1;
+	}
+}
+
+@keyframes thirdCanvasBackground{
+	from{
+		opacity: 0;
+
+	}
+	to{
+		opacity: 1;
+		
+	}
+}
+
+.third--canvas::before,
+.third--canvas::after{
+	content:"";
+	position: absolute;
+	width:100%;
+	height: 0;
+	bottom:0;
+	left:0;
+	z-index: -1;
+	animation:thirdCanvasIntro 500ms ease 0s 1 forwards;
+}
+
+.third--canvas::before{
+	background:#f09e40;
+	animation-delay: 200ms
+}
+
+.third--canvas::after{
+	background:#1080f2;
+	animation-delay:700ms;
+}
+
+
+@keyframes thirdCanvasIntro{
+	from{
+		height: 0%;
+	}
+	to{
+		height: 100%;
+	}
+}
+
+.third--canvas .center--line{
+	position: absolute;
+	width:0%;
+	height:5px;
+	background:rgba(255,255,255,.92);
+	top:0;
+	bottom:0;
+	margin:auto;
+	left:0;
+	box-shadow:0 30px 80px rgba(0,0,0,.24);
+	animation:thirdCanvasCenterLine 500ms ease 1s 1 forwards,
+	thirdCanvasCenterLineOne 500ms ease 1.5s 1 forwards;
+}
+
+.third--canvas .center--line::before,
+.third--canvas .center--line::after{
+	content:"";
+	position:absolute;
+	inset:-70px 12%;
+	border:3px solid rgba(255,255,255,.45);
+	border-radius:50%;
+	opacity:0;
+	transform:scale(.4) rotate(-12deg);
+	animation:birthdayHalo 900ms ease 2200ms 1 forwards,
+	birthdayHaloFloat 5s ease-in-out 3200ms infinite;
+}
+
+.third--canvas .center--line::after{
+	inset:-95px 18%;
+	border-color:rgba(252,187,94,.55);
+	transform:scale(.35) rotate(12deg);
+	animation-delay:2500ms, 3400ms;
+}
+
+.third--canvas .center--line img{
+	position: absolute;
+	width:auto;
+	height:auto;
+	top:50%;
+	transform:translateY(-50%) scale(0);
+	opacity: 0;
+	animation:thirdCanvasBalloons 500ms ease 2s 1 forwards;
+}
+
+.third--canvas .center--line img#bl--left{
+	left:2em;
+}
+
+.third--canvas .center--line img#bl--right{
+	right:2em;
+	animation-delay: 2.5s;
+}
+
+.third--canvas .center--line h1{
+	position: absolute;
+	width:auto;
+	height:auto;
+	left:50%;
+	top:42%;
+	transform:translate(-50%,-42%);
+	color:#87ceeb;
+	font-family:"Poppins", sans-serif;
+	text-transform: uppercase;
+	margin:0;
+	font-size:clamp(2.8rem, 8vw, 6.5rem);
+	white-space: nowrap;
+	text-shadow:0 8px 0 rgba(255,255,255,.8), 0 22px 45px rgba(0,0,0,.22);
+}
+
+.third--canvas .center--line h1 > span{
+	position: relative;
+	top:2em;
+	opacity: 0;
+	animation:thirdCanvasLastText 100ms ease 3s 1 forwards;
+}
+
+.third--canvas .center--line h1 > span:nth-child(1){
+	animation-delay: 3s;
+}
+
+.third--canvas .center--line h1 > span:nth-child(2){
+	animation-delay: 3100ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(3){
+	animation-delay: 3200ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(4){
+	animation-delay: 3300ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(5){
+	animation-delay: 3400ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(6){
+	animation-delay: 3500ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(7){
+	animation-delay: 3600ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(8){
+	animation-delay: 3700ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(9){
+	animation-delay: 3800ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(10){
+	animation-delay: 3900ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(11){
+	animation-delay: 4000ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(12){
+	animation-delay: 4100ms;
+}
+
+.third--canvas .center--line h1 > span:nth-child(13){
+	animation-delay: 4200ms;
+}
+
+.birthday--name{
+	position: absolute;
+	left:50%;
+	top:61%;
+	transform:translate(-50%,-50%) scale(0);
+	margin:0;
+	color:#87ceeb;
+	font-family:"Poppins", sans-serif;
+	font-size:clamp(1.7rem, 5vw, 3.6rem);
+	line-height: 1;
+	text-shadow:0 5px 0 rgba(255,255,255,.9), 0 18px 35px rgba(0,0,0,.22);
+	opacity: 0;
+	animation:birthdayNamePop 650ms cubic-bezier(.2,1.4,.4,1) 4500ms 1 forwards;
+	white-space: nowrap;
+}
+
+.birthday--name small{
+	color:#87ceeb;
+	font-size:.65em;
+}
+
+.birthday--subtitle{
+	position:absolute;
+	left:50%;
+	top:76%;
+	width:min(680px, 90vw);
+	margin:0;
+	transform:translate(-50%, 2rem);
+	color:#87ceeb;
+	font-family:"Poppins", sans-serif;
+	font-size:clamp(.9rem, 2vw, 1.25rem);
+	font-style:italic;
+	text-align:center;
+	text-transform:none;
+	opacity:0;
+	animation:subtitleRise 650ms ease 5200ms 1 forwards;
+}
+
+.birthday--message{
+	position: absolute;
+	left:50%;
+	top:50%;
+	z-index: 3;
+	width:min(720px, 92vw);
+	max-height: 78vh;
+	padding:1.4em 1.7em;
+	border:4px solid #fff;
+	border-radius:28px;
+	background:linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,247,225,.96));
+	box-shadow:0 24px 60px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.35);
+	color:#423d46;
+	font-family: "Trebuchet MS", Arial, sans-serif;
+	font-weight: 700;
+	text-transform:none;
+	letter-spacing:.01em;
+	overflow:auto;
+	opacity: 0;
+	transform:translate(115vw,-50%) rotate(4deg);
+	animation:messageSlideRightToLeft 1200ms cubic-bezier(.16,1,.3,1) 950ms 1 forwards,
+	messageFloat 3600ms ease-in-out 2300ms infinite;
+}
+
+.birthday--message p{
+	margin:.55em 0;
+	font-size:clamp(.88rem, 1.35vw, 1.05rem);
+	line-height:1.45;
+}
+
+.birthday--message p:first-child{
+	font-size:clamp(1.05rem, 1.8vw, 1.35rem);
+	text-align:center;
+	color:#ff1f64;
+}
+
+.memory--canvas{
+	width:100%;
+	height:100vh;
+	overflow-y:auto;
+	overflow-x:hidden;
+	scroll-snap-type:y mandatory;
+	scroll-behavior:smooth;
+	overscroll-behavior:contain;
+	background:#fff;
+	-ms-overflow-style:none;
+	scrollbar-width:none;
+}
+
+.memory--canvas::-webkit-scrollbar{
+	display:none;
+}
+
+.memory--slide{
+	min-height:100vh;
+	scroll-snap-align:start;
+	scroll-snap-stop:always;
+	position:relative;
+	display:grid;
+	grid-template-columns:minmax(220px, 42vw) minmax(220px, 420px);
+	align-items:center;
+	justify-content:center;
+	gap:clamp(1.4rem, 5vw, 5rem);
+	padding:clamp(1.2rem, 4vw, 4rem);
+	background:#fff;
+	overflow:hidden;
+}
+
+.memory--slide:nth-child(even){
+	background:#fff;
+}
+
+.memory--slide--reverse img{
+	order:2;
+}
+
+.memory--slide img{
+	position:relative;
+	z-index:1;
+	width:min(42vw, 430px);
+	height:min(68vh, 560px);
+	object-fit:cover;
+	border-radius:30px;
+	box-shadow:0 30px 70px rgba(16,128,242,.18);
+	transform:translateX(-7vw) rotate(-4deg);
+}
+
+.memory--slide--reverse img{
+	transform:translateX(7vw) rotate(4deg);
+}
+
+.memory--caption{
+	position:relative;
+	z-index:1;
+	padding:clamp(1.2rem, 3vw, 2rem);
+	border-radius:32px;
+	background:#fff;
+	color:#423d46;
+	box-shadow:none;
+	font-family:"Trebuchet MS", Arial, sans-serif;
+	text-transform:none;
+	transform:translateX(4vw) rotate(2deg);
+}
+
+.memory--slide--reverse .memory--caption{
+	transform:translateX(-4vw) rotate(-2deg);
+}
+
+.memory--caption h2{
+	margin:0 0 .7rem;
+	color:#87ceeb;
+	font-family:"Poppins", sans-serif;
+	font-size:clamp(1.7rem, 4vw, 3.2rem);
+	letter-spacing:.04em;
+}
+
+.memory--caption p{
+	margin:0;
+	font-size:clamp(1rem, 2vw, 1.45rem);
+	font-family:"Poppins", sans-serif;
+	color:#87ceeb;
+	font-style:italic;
+	font-weight:700;
+	letter-spacing:.055em;
+	line-height:1.5;
+	width:0;
+	max-width:max-content;
+	overflow:hidden;
+	white-space:nowrap;
+	border-right:3px solid #ff1f64;
+	animation:captionTyping 4s steps(58, end) .6s 1 forwards,
+	captionCursor .75s step-end infinite;
+}
+
+.third--canvas > img{
+	position: absolute;
+	width:auto;
+	height:auto;
+	bottom:1em;
+	transform: scale(0);
+	animation: giftIcon 500ms ease 4300ms 1 forwards;
+	z-index: 2;
+}
+
+.third--canvas > img#gf1{
+	left:35%;
+}
+
+.third--canvas > img#gf2{
+	left:45%;
+	bottom:2em;
+	animation-delay: 4800ms;
+}
+
+.third--canvas > img#gf3{
+	left:55%;
+	animation-delay: 5300ms;
+}
+
+@keyframes giftIcon{
+	from{
+		transform:scale(0);
+	}
+	to{
+		transform:scale(1);
+	}
+}
+
+@keyframes birthdayNamePop{
+	from{
+		opacity:0;
+		transform:translate(-50%,-50%) scale(0) rotate(-8deg);
+	}
+	to{
+		opacity:1;
+		transform:translate(-50%,-50%) scale(1) rotate(0deg);
+	}
+}
+
+@keyframes birthdayHalo{
+	from{
+		opacity:0;
+		transform:scale(.4) rotate(-12deg);
+	}
+	to{
+		opacity:1;
+		transform:scale(1) rotate(0deg);
+	}
+}
+
+@keyframes birthdayHaloFloat{
+	0%,100%{
+		transform:scale(1) rotate(0deg);
+	}
+	50%{
+		transform:scale(1.06) rotate(4deg);
+	}
+}
+
+@keyframes subtitleRise{
+	from{
+		opacity:0;
+		transform:translate(-50%, 2rem);
+	}
+	to{
+		opacity:1;
+		transform:translate(-50%, 0);
+	}
+}
+
+@keyframes messageSlideRightToLeft{
+	from{
+		opacity:0;
+		transform:translate(115vw,-50%) rotate(4deg);
+	}
+	to{
+		opacity:1;
+		transform:translate(-50%,-50%) rotate(-1deg);
+	}
+}
+
+@keyframes messageFloat{
+	0%,100%{
+		transform:translate(-50%,-50%) translateY(0) rotate(-1deg);
+	}
+	50%{
+		transform:translate(-50%,-50%) translateY(-10px) rotate(1deg);
+	}
+}
+
+@keyframes sparkleDrift{
+	from{
+		background-position:0 0, 0 0, 0 0;
+	}
+	to{
+		background-position:140px 140px, -190px 190px, 170px -170px;
+	}
+}
+
+@keyframes messageColorSwipe{
+	from{
+		transform:translateX(-100%);
+	}
+	to{
+		transform:translateX(100%);
+	}
+}
+
+@keyframes cardFramePop{
+	from{
+		opacity:0;
+		transform:scale(.85);
+	}
+	to{
+		opacity:1;
+		transform:scale(1);
+	}
+}
+
+@keyframes messageCanvasRemove{
+	from{
+		height:0;
+	}
+	to{
+		height:100%;
+	}
+}
+
+@keyframes photoDoorOpen{
+	from{
+		opacity:0;
+		transform:translateX(var(--photo-x)) scale(.7) rotate(var(--photo-tilt));
+	}
+	to{
+		opacity:1;
+		transform:translateX(0) scale(1) rotate(var(--photo-tilt));
+	}
+}
+
+@keyframes storyImageIn{
+	from{
+		opacity:0;
+		transform:translateX(-120vw) rotate(-10deg) scale(.8);
+	}
+	to{
+		opacity:1;
+		transform:translateX(0) rotate(-4deg) scale(1);
+	}
+}
+
+@keyframes storyCardIn{
+	from{
+		opacity:0;
+		transform:translateX(120vw) rotate(6deg) scale(.85);
+	}
+	to{
+		opacity:1;
+		transform:translateX(0) rotate(1deg) scale(1);
+	}
+}
+
+@keyframes captionTyping{
+	from{
+		width:0;
+	}
+	to{
+		width:100%;
+	}
+}
+
+@keyframes captionCursor{
+	50%{
+		border-color:transparent;
+	}
+}
+
+@keyframes captionFadeTypeMobile{
+	from{
+		opacity:0;
+		transform:translateY(.7rem);
+	}
+	to{
+		opacity:1;
+		transform:translateY(0);
+	}
+}
+
+@keyframes photoRise{
+	from{
+		opacity:0;
+		transform:translateY(120px) scale(.65) rotate(var(--photo-tilt));
+	}
+	to{
+		opacity:1;
+		transform:translateY(0) scale(1) rotate(var(--photo-tilt));
+	}
+}
+
+@keyframes photoWiggle{
+	0%,100%{
+		transform:translateY(0) scale(1) rotate(var(--photo-tilt));
+	}
+	50%{
+		transform:translateY(-12px) scale(1.04) rotate(calc(var(--photo-tilt) * -1));
+	}
+}
+
+@keyframes thirdCanvasLastText{
+	from{
+		opacity: 0;
+		top:2em;
+	}
+	to{
+		opacity: 1;
+		top:0;
+	}
+}
+
+@keyframes thirdCanvasBalloons{
+	from{
+		opacity: 0;
+		transform:scale(0) translateY(-50%);
+	}
+	to{
+		opacity: 1;
+		transform:scale(1) translateY(-50%);
+	}
+}
+
+@keyframes thirdCanvasCenterLine{
+	from{
+		width:0
+	}
+	to{
+		width:100%;
+	}
+}
+
+@keyframes thirdCanvasCenterLineOne{
+	from{
+		height:5px;
+	}
+	to{
+		height:320px;
+	}
+}
+
+@media (max-width: 720px){
+	.first--slide .slide--content h1,
+	.slide--content--one h1.first,
+	.slide--content--one h1.second{
+		font-size:3.2em;
+	}
+
+	.first--slide .slide--content h2,
+	.slide--content--one h2.first,
+	.slide--content--one h2.second{
+		font-size:2.6em;
+	}
+
+	.second--canvas .content{
+		top:50%;
+		transform:translateY(-50%);
+		font-size:clamp(1.55rem, 10vw, 2.7rem);
+		line-height:1.05;
+		letter-spacing:.02em;
+		padding:0 .75em;
+		overflow:hidden;
+	}
+
+	.second--canvas .content h2:nth-child(1),
+	.second--canvas .content h2:nth-child(2){
+		white-space:nowrap;
+	}
+
+	.second--canvas .content h2:nth-child(1){
+		left:0;
+		top:0;
+		animation:mobileCelebrateOne 500ms ease 1s 1 forwards;
+	}
+
+	.second--canvas .content h2:nth-child(2){
+		max-width:100%;
+		animation:mobileCelebrateTwo 500ms ease 1.5s 1 forwards;
+	}
+
+	.third--canvas .center--line h1{
+		font-size:2.35em;
+	}
+
+	.birthday--name{
+		font-size:1.7em;
+		top:60%;
+	}
+
+	.birthday--subtitle{
+		top:73%;
+		font-size:.9rem;
+	}
+
+	.third--canvas .center--line img{
+		width:72px;
+	}
+
+	.star--bg img{
+		width:120px;
+	}
+
+	.third--canvas > img{
+		width:54px;
+	}
+
+	.birthday--message{
+		left:50%;
+		top:50%;
+		max-height:72vh;
+		width:92vw;
+		padding:.9em 1em;
+		border-radius:20px;
+	}
+
+	.memory--slide,
+	.memory--slide--reverse{
+		grid-template-columns:1fr;
+		align-content:center;
+		justify-items:center;
+		gap:1rem;
+		padding:1.1rem;
+	}
+
+	.memory--slide--reverse img{
+		order:0;
+	}
+
+	.memory--slide img,
+	.memory--slide--reverse img{
+		width:min(82vw, 330px);
+		height:56vh;
+		border-radius:26px;
+		transform:rotate(-2deg);
+	}
+
+	.memory--caption{
+		overflow:hidden;
+	}
+
+	.memory--caption p{
+		font-size:.95rem;
+		white-space:normal;
+		border-right:0;
+		width:auto;
+		max-width:100%;
+		opacity:0;
+		animation:captionFadeTypeMobile 900ms ease .45s 1 forwards;
+	}
+
+	.memory--caption,
+	.memory--slide--reverse .memory--caption{
+		width:min(88vw, 360px);
+		padding:1rem;
+		border-radius:22px;
+		transform:rotate(1deg);
+	}
+
+	.memory--caption h2{
+		font-size:1.55rem;
+	}
+}
