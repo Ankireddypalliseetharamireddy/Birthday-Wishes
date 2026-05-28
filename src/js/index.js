@@ -50,15 +50,22 @@ let removeSecondCanvas = setTimeout(function(){
 let showMemoryCanvas = setTimeout(function(){
 	thirdCanvas.setAttribute("style","display:none");
 	memoryCanvas.setAttribute("style","display:block");
+	startMemoryAutoSlides();
 },27500);
 
 let memorySlides = Array.from(document.getElementsByClassName("memory--slide"));
+let birthdayFinale = document.getElementsByClassName("birthday--finale")[0];
+let birthdayHighlight = document.getElementsByClassName("birthday--highlight")[0];
 let activeMemorySlide = 0;
 let memorySlideLocked = false;
 let touchStartY = 0;
 let wheelDeltaTotal = 0;
 let lastMemorySlideTime = 0;
 const memorySlideCooldown = 1250;
+const memoryAutoSlideDelay = 4000;
+const finalWishDelay = 5000;
+let memoryAutoSlideTimer = null;
+let finalWishTimer = null;
 
 function goToMemorySlide(direction){
 	let now = Date.now();
@@ -89,6 +96,58 @@ function goToMemorySlide(direction){
 	setTimeout(function(){
 		memorySlideLocked = false;
 	},memorySlideCooldown);
+}
+
+function showBirthdayFinale(){
+	if (!birthdayFinale || memoryCanvas.style.display === "none") {
+		return;
+	}
+
+	memorySlideLocked = true;
+	birthdayFinale.scrollIntoView({
+		behavior:"smooth",
+		block:"start"
+	});
+
+	clearTimeout(finalWishTimer);
+	finalWishTimer = setTimeout(function(){
+		showBirthdayHighlight();
+	},finalWishDelay);
+}
+
+function showBirthdayHighlight(){
+	if (!birthdayHighlight || memoryCanvas.style.display === "none") {
+		return;
+	}
+
+	birthdayHighlight.scrollIntoView({
+		behavior:"smooth",
+		block:"start"
+	});
+}
+
+function startMemoryAutoSlides(){
+	clearInterval(memoryAutoSlideTimer);
+	activeMemorySlide = 0;
+	memoryCanvas.scrollTo({
+		top:0,
+		behavior:"auto"
+	});
+	replayMemoryCaption(memorySlides[activeMemorySlide]);
+
+	memoryAutoSlideTimer = setInterval(function(){
+		if (memoryCanvas.style.display === "none") {
+			return;
+		}
+
+		if (activeMemorySlide < memorySlides.length - 1) {
+			goToMemorySlide(1);
+			return;
+		}
+
+		clearInterval(memoryAutoSlideTimer);
+		showBirthdayFinale();
+	},memoryAutoSlideDelay);
 }
 
 function replayMemoryCaption(slide){
